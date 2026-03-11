@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Modbus TCP/Modbus TCP.csproj" />
+  <Project Path="OPCUAClicent/OPCUAClicent.csproj" Id="609bba39-213d-4189-9fb4-8b6886819390" />
+</Solution>

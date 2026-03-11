@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- 强调色覆盖 MahApps 默认值 -->
+    <Color x:Key="MahApps.Colors.Accent">#0078D4</Color>
+    <Color x:Key="MahApps.Colors.Accent2">#005A9E</Color>
+    <Color x:Key="MahApps.Colors.Accent3">#003F6E</Color>
+    <Color x:Key="MahApps.Colors.Accent4">#002749</Color>
+
+    <!-- InverseBoolConverter -->
+    <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+</ResourceDictionary>

@@ -1,0 +1,129 @@
+﻿<mah:MetroWindow
+    x:Class="OPCUAClicent.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:prism="http://prismlibrary.com/"
+    
+    prism:ViewModelLocator.AutoWireViewModel="True"
+    Title="OPC UA Client"
+    Height="800" Width="1280"
+    WindowStartupLocation="CenterScreen"
+    BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+    BorderThickness="1"
+    ResizeMode="CanResizeWithGrip">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ══ 顶部连接栏 ══ -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource MahApps.Brushes.ThemeBackground}"
+                BorderBrush="{DynamicResource MahApps.Brushes.Accent}"
+                BorderThickness="0,0,0,1"
+                Padding="16,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- 连接状态指示灯 -->
+                <Ellipse Grid.Column="0" Width="12" Height="12" Margin="0,0,12,0"
+                         VerticalAlignment="Center"
+                         Fill="{Binding ConnectionBrush}"/>
+
+                <!-- ✅ 2.x 用标准 TextBox + TextBoxHelper 附加属性，替代 MetroTextBox -->
+                <TextBox Grid.Column="1"
+                         Text="{Binding EndpointUrl, UpdateSourceTrigger=PropertyChanged}"
+                         mah:TextBoxHelper.Watermark="opc.tcp://hostname:4840"
+                         mah:TextBoxHelper.UseFloatingWatermark="True"
+                         mah:TextBoxHelper.ClearTextButton="True"
+                         
+                         VerticalAlignment="Center"
+                         Margin="0,0,8,0"/>
+
+                <!-- 连接按钮 -->
+                <Button Grid.Column="2"
+                        Command="{Binding ConnectCommand}"
+                        Width="90" Margin="0,0,8,0"
+                        Style="{DynamicResource MahApps.Styles.Button.Square.Accent}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚡" Margin="0,0,4,0"/>
+                        <TextBlock Text="连 接"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 断开按钮 -->
+                <Button Grid.Column="3"
+                        Command="{Binding DisconnectCommand}"
+                        Width="90"
+                        Style="{DynamicResource MahApps.Styles.Button.Square}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✕" Margin="0,0,4,0"/>
+                        <TextBlock Text="断 开"/>
+                    </StackPanel>
+                </Button>
+
+                <!-- 忙碌指示 -->
+                <mah:ProgressRing Grid.Column="4"
+                                  Width="24" Height="24"
+                                  Margin="12,0,0,0"
+                                  IsActive="{Binding IsBusy}"/>
+            </Grid>
+        </Border>
+
+        <!-- ══ 主内容区 ══ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260" MinWidth="180"/>
+                <ColumnDefinition Width="4"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左侧节点浏览器 -->
+            <Border Grid.Column="0"
+                    Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
+                <ContentControl prism:RegionManager.RegionName="BrowserRegion"/>
+            </Border>
+
+            <!-- 分隔条 -->
+            <GridSplitter Grid.Column="1"
+                          HorizontalAlignment="Stretch"
+                          Background="{DynamicResource MahApps.Brushes.Accent}"
+                          Opacity="0.3"/>
+
+            <!-- 右侧 Tab 功能区 -->
+            <mah:MetroTabControl Grid.Column="2" TabStripPlacement="Top">
+                <TabItem Header="读 / 写">
+                    <ContentControl prism:RegionManager.RegionName="ReadWriteRegion"/>
+                </TabItem>
+                <TabItem Header="订阅监控">
+                    <ContentControl prism:RegionManager.RegionName="SubscriptionRegion"/>
+                </TabItem>
+                <TabItem Header="历史数据">
+                    <ContentControl prism:RegionManager.RegionName="HistoricalRegion"/>
+                </TabItem>
+                <TabItem Header="数据展板">
+                    <ContentControl prism:RegionManager.RegionName="DashboardRegion"/>
+                </TabItem>
+            </mah:MetroTabControl>
+        </Grid>
+
+        <!-- ══ 状态栏 ══ -->
+        <StatusBar Grid.Row="2"
+                   Background="{DynamicResource MahApps.Brushes.Accent}"
+                   Foreground="White" Padding="8,2">
+            <StatusBarItem>
+                <TextBlock Text="{Binding StatusMessage}"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</mah:MetroWindow>
