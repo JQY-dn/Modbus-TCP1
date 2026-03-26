@@ -12,7 +12,7 @@ IndustrialComm/
 │   ├── MainWindow.xaml.cs       ← 业务逻辑
 │   └── ModbusSimulator.cs       ← 内置模拟器（无需实物）
 │
-├── OpcUA/                       ← 第二阶段（待开发）
+├── OpcUA/                       ← 第二阶段（开发中）
 ├── S7Siemens/                   ← 第三阶段（待开发）
 ├── EtherNetIP/                  ← 第四阶段（待开发）
 └── SerialPort/                  ← 第五阶段（待开发）
